@@ -20,14 +20,14 @@ void catatKunjunganDanUlasan(ListReviewer &LP, ListRestoran &LC, bst &T) {
     cin >> idRev;
     adrReviewer P = findReviewer(LP, idRev);
 
-    if (P == NULL) {
+    if (P == nullptr) {
         cout << "Reviewer dengan ID " << idRev << " tidak ditemukan." << endl;
     } else {
         cout << "Masukkan ID Restoran : ";
         cin >> idRes;
         adrRestoran C = findRestoran(LC, idRes);
 
-        if (C == NULL) {
+        if (C == nullptr) {
             cout << "Restoran dengan ID " << idRes << " tidak ditemukan." << endl;
         } else {
             cout << "Tanggal Kunjungan (YYYY-MM-DD) : ";
@@ -67,7 +67,7 @@ void catatKunjunganDanUlasan(ListReviewer &LP, ListRestoran &LC, bst &T) {
             // 1. Perbarui atau buat relasi kunjungan di MLL-01
             adrKunjungan K = P->relasi.first;
             bool ketemu = false;
-            while (K != NULL && !ketemu) {
+            while (K != nullptr && !ketemu) {
                 if (K->valChild == C) {
                     ketemu = true;
                 } else {
@@ -102,7 +102,7 @@ void catatKunjunganDanUlasan(ListReviewer &LP, ListRestoran &LC, bst &T) {
         berdasarkan data pada BST T dan detail restoran di LC */
 void tampilkanRestoranRatingTertinggi(bst T, ListRestoran LC) {
     cout << "\n=== RESTORAN RATING KESELURUHAN TERTINGGI ===" << endl;
-    if (T.root == NULL) {
+    if (T.root == nullptr) {
         cout << "Belum ada data ulasan di BST." << endl;
     } else {
         adrNode maxNode = findMax(T.root);
@@ -110,7 +110,7 @@ void tampilkanRestoranRatingTertinggi(bst T, ListRestoran LC) {
 
         cout << "Rating Keseluruhan : " << maxNode->info.ratingKeseluruhan << endl;
         cout << "Menu Diulas        : " << maxNode->info.namaMenu << endl;
-        if (res != NULL) {
+        if (res != nullptr) {
             cout << "ID Restoran        : " << res->info.idRestoran << endl;
             cout << "Nama Restoran      : " << res->info.namaRestoran << endl;
             cout << "Alamat             : " << res->info.alamat << endl;
@@ -126,7 +126,7 @@ void tampilkanRestoranRatingTertinggi(bst T, ListRestoran LC) {
 /* I.S. root terdefinisi (mungkin NULL)
    F.S. Mengembalikan total akumulasi estimasiBiaya dari seluruh node ulasan pada BST */
 int hitungTotalTransaksi(adrNode root) {
-    if (root == NULL) {
+    if (root == nullptr) {
         return 0;
     } else {
         return root->info.estimasiBiaya +

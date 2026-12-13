@@ -1,14 +1,14 @@
 #include "../../restoran.h"
 void createListRestoran(ListRestoran &LC)
 {
-  LC.first = NULL;
+  LC.first = nullptr;
 }
 
 adrRestoran allocateRestoran(infotypeRestoran x)
 {
   adrRestoran C = new elmRestoran;
   C->info = x;
-  C->next = NULL;
+  C->next = nullptr;
   return C;
 }
 
@@ -20,14 +20,14 @@ void insertFirstRestoran(ListRestoran &LC, adrRestoran C)
 
 void insertLastRestoran(ListRestoran &LC, adrRestoran C)
 {
-  if (LC.first == NULL)
+  if (LC.first == nullptr)
   {
     LC.first = C;
   }
   else
   {
     adrRestoran Q = LC.first;
-    while (Q->next != NULL)
+    while (Q->next != nullptr)
     {
       Q = Q->next;
     }
@@ -37,7 +37,7 @@ void insertLastRestoran(ListRestoran &LC, adrRestoran C)
 
 void insertAfterRestoran(ListRestoran &LC, adrRestoran Prec, adrRestoran C)
 {
-  if (Prec == NULL)
+  if (Prec == nullptr)
   {
     return;
   }

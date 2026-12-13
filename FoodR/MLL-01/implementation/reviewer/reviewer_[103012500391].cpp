@@ -1,52 +1,52 @@
 #include "../../reviewer.h"
 void deleteFirstReviewer(ListReviewer &LP, adrReviewer &P)
 {
-  P = NULL;
-  if (LP.first != NULL)
+  P = nullptr;
+  if (LP.first != nullptr)
   {
     P = LP.first;
     if (LP.first == LP.last)
     {
-      LP.first = NULL;
-      LP.last = NULL;
+      LP.first = nullptr;
+      LP.last = nullptr;
     }
     else
     {
       LP.first = P->next;
-      LP.first->prev = NULL;
-      P->next = NULL;
+      LP.first->prev = nullptr;
+      P->next = nullptr;
     }
   }
 }
 
 void deleteLastReviewer(ListReviewer &LP, adrReviewer &P)
 {
-  P = NULL;
-  if (LP.last != NULL)
+  P = nullptr;
+  if (LP.last != nullptr)
   {
     P = LP.last;
     if (LP.first == LP.last)
     {
-      LP.first = NULL;
-      LP.last = NULL;
+      LP.first = nullptr;
+      LP.last = nullptr;
     }
     else
     {
       LP.last = P->prev;
-      LP.last->next = NULL;
-      P->prev = NULL;
+      LP.last->next = nullptr;
+      P->prev = nullptr;
     }
   }
 }
 
 void deleteAfterReviewer(ListReviewer &LP, adrReviewer Prec, adrReviewer &P)
 {
-  P = NULL;
-  if (Prec != NULL && Prec->next != NULL)
+  P = nullptr;
+  if (Prec != nullptr && Prec->next != nullptr)
   {
     P = Prec->next;
     Prec->next = P->next;
-    if (P->next != NULL)
+    if (P->next != nullptr)
     {
       P->next->prev = Prec;
     }
@@ -54,15 +54,15 @@ void deleteAfterReviewer(ListReviewer &LP, adrReviewer Prec, adrReviewer &P)
     {
       LP.last = Prec;
     }
-    P->next = NULL;
-    P->prev = NULL;
+    P->next = nullptr;
+    P->prev = nullptr;
   }
 }
 
 adrReviewer findReviewer(ListReviewer LP, string idReviewer)
 {
   adrReviewer P = LP.first;
-  while (P != NULL)
+  while (P != nullptr)
   {
     if (P->info.idReviewer == idReviewer)
     {
@@ -70,18 +70,18 @@ adrReviewer findReviewer(ListReviewer LP, string idReviewer)
     }
     P = P->next;
   }
-  return NULL;
+  return nullptr;
 }
 
 void showReviewer(ListReviewer LP)
 {
   adrReviewer P = LP.first;
-  if (P == NULL)
+  if (P == nullptr)
   {
     cout << "Data reviewer kosong." << endl;
     return;
   }
-  while (P != NULL)
+  while (P != nullptr)
   {
     cout << "ID        : " << P->info.idReviewer << endl;
     cout << "Nama      : " << P->info.nama << endl;
@@ -95,22 +95,22 @@ void showReviewer(ListReviewer LP)
 void showAllMLL(ListReviewer LP)
 {
   adrReviewer P = LP.first;
-  if (P == NULL)
+  if (P == nullptr)
   {
     cout << "Data reviewer kosong." << endl;
     return;
   }
-  while (P != NULL)
+  while (P != nullptr)
   {
     cout << "Reviewer: " << P->info.idReviewer << " - " << P->info.nama
          << " (" << P->info.platform << ", " << P->info.jumlahPengikut
          << " pengikut)" << endl;
     adrKunjungan R = P->relasi.first;
-    if (R == NULL)
+    if (R == nullptr)
     {
       cout << "   (belum ada kunjungan)" << endl;
     }
-    while (R != NULL)
+    while (R != nullptr)
     {
       cout << "   -> " << R->valChild->info.idRestoran << " - "
            << R->valChild->info.namaRestoran

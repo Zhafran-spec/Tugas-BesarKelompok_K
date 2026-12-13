@@ -1,21 +1,23 @@
 #include "../ulasanBST.h"
+#include <cmath>
+
 void createBST(bst &T)
 {
-  T.root = NULL;
+  T.root = nullptr;
 }
 
 adrNode allocateNode(infotypeBST x)
 {
   adrNode P = new elemenNode;
   P->info = x;
-  P->left = NULL;
-  P->right = NULL;
+  P->left = nullptr;
+  P->right = nullptr;
   return P;
 }
 
 void insertNode(adrNode &root, adrNode P)
 {
-  if (root == NULL)
+  if (root == nullptr)
   {
     root = P;
   }
@@ -31,7 +33,7 @@ void insertNode(adrNode &root, adrNode P)
 
 adrNode findNode(adrNode root, float keyRating)
 {
-  if (root == NULL || root->info.ratingKeseluruhan == keyRating)
+  if (root == nullptr || fabs(root->info.ratingKeseluruhan - keyRating) < 0.001f)
   {
     return root;
   }
@@ -44,11 +46,7 @@ adrNode findNode(adrNode root, float keyRating)
 
 adrNode findMin(adrNode root)
 {
-  if (root == NULL)
-  {
-    return NULL;
-  }
-  while (root->left != NULL)
+  while (root != nullptr && root->left != nullptr)
   {
     root = root->left;
   }
@@ -57,11 +55,7 @@ adrNode findMin(adrNode root)
 
 adrNode findMax(adrNode root)
 {
-  if (root == NULL)
-  {
-    return NULL;
-  }
-  while (root->right != NULL)
+  while (root != nullptr && root->right != nullptr)
   {
     root = root->right;
   }

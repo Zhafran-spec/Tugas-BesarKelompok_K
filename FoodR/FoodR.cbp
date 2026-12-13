@@ -31,60 +31,55 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
-		<Unit filename="BST/implementation/ulasanBST_[nim_anggota_1].cpp">
+		<Unit filename="BST/implementation/ulasanBST_[103012500171].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="BST/implementation/ulasanBST_[nim_anggota_2].cpp">
+		<Unit filename="BST/implementation/ulasanBST_[103012500391].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="BST/ulasanBST.h">
-		</Unit>
-		<Unit filename="Bonus/bonus.h">
-		</Unit>
+		<Unit filename="BST/ulasanBST.h" />
+		<Unit filename="Bonus/bonus.h" />
 		<Unit filename="Bonus/implementation/bonus.cpp">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="Khusus/implementation/khusus.cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="Khusus/khusus.h">
-		</Unit>
-		<Unit filename="MLL-01/implementation/kunjungan/kunjungan_[nim_anggota_1].cpp">
+		<Unit filename="Khusus/khusus.h" />
+		<Unit filename="MLL-01/implementation/kunjungan/kunjungan_[103012500171].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="MLL-01/implementation/kunjungan/kunjungan_[nim_anggota_2].cpp">
+		<Unit filename="MLL-01/implementation/kunjungan/kunjungan_[103012500391].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="MLL-01/implementation/restoran/restoran_[nim_anggota_1].cpp">
+		<Unit filename="MLL-01/implementation/restoran/restoran_[103012500171].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="MLL-01/implementation/restoran/restoran_[nim_anggota_2].cpp">
+		<Unit filename="MLL-01/implementation/restoran/restoran_[103012500391].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="MLL-01/implementation/reviewer/reviewer_[nim_anggota_1].cpp">
+		<Unit filename="MLL-01/implementation/reviewer/reviewer_[103012500171].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="MLL-01/implementation/reviewer/reviewer_[nim_anggota_2].cpp">
+		<Unit filename="MLL-01/implementation/reviewer/reviewer_[103012500391].cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="MLL-01/kunjungan.h">
-		</Unit>
-		<Unit filename="MLL-01/restoran.h">
-		</Unit>
-		<Unit filename="MLL-01/reviewer.h">
-		</Unit>
+		<Unit filename="MLL-01/kunjungan.h" />
+		<Unit filename="MLL-01/restoran.h" />
+		<Unit filename="MLL-01/reviewer.h" />
 		<Unit filename="dummy.cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="dummy.h">
-		</Unit>
+		<Unit filename="dummy.h" />
 		<Unit filename="interface.cpp">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="interface.h">
-		</Unit>
+		<Unit filename="interface.h" />
 		<Unit filename="main.cpp">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Extensions>
+			<lib_finder disable_auto="1" />
+		</Extensions>
 	</Project>
 </CodeBlocks_project_file>

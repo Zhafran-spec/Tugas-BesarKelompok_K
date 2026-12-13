@@ -34,27 +34,27 @@ void loadDummyData(ListReviewer &LP, ListRestoran &LC, bst &T)
   adrRestoran res3 = findRestoran(LC, "RES03");
   adrRestoran res4 = findRestoran(LC, "RES04");
 
-  if (p1 != NULL && res1 != NULL)
+  if (p1 != nullptr && res1 != nullptr)
   {
     infotypeKunjungan k1 = {"2026-01-10", "2026-03-15", 2, "Aktif"};
     insertLastKunjungan(p1->relasi, allocateKunjungan(k1, res1));
   }
-  if (p1 != NULL && res3 != NULL)
+  if (p1 != nullptr && res3 != nullptr)
   {
     infotypeKunjungan k2 = {"2026-02-05", "2026-02-05", 1, "Aktif"};
     insertLastKunjungan(p1->relasi, allocateKunjungan(k2, res3));
   }
-  if (p2 != NULL && res2 != NULL)
+  if (p2 != nullptr && res2 != nullptr)
   {
     infotypeKunjungan k3 = {"2026-01-20", "2026-04-01", 3, "Aktif"};
     insertLastKunjungan(p2->relasi, allocateKunjungan(k3, res2));
   }
-  if (p3 != NULL && res4 != NULL)
+  if (p3 != nullptr && res4 != nullptr)
   {
     infotypeKunjungan k4 = {"2026-03-01", "2026-03-01", 1, "Aktif"};
     insertLastKunjungan(p3->relasi, allocateKunjungan(k4, res4));
   }
-  if (p3 != NULL && res1 != NULL)
+  if (p3 != nullptr && res1 != nullptr)
   {
     infotypeKunjungan k5 = {"2026-04-12", "2026-04-12", 1, "Aktif"};
     insertLastKunjungan(p3->relasi, allocateKunjungan(k5, res1));

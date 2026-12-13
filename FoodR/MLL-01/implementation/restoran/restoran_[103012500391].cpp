@@ -1,54 +1,54 @@
 #include "../../restoran.h"
 void deleteFirstRestoran(ListRestoran &LC, adrRestoran &C)
 {
-  C = NULL;
-  if (LC.first != NULL)
+  C = nullptr;
+  if (LC.first != nullptr)
   {
     C = LC.first;
     LC.first = C->next;
-    C->next = NULL;
+    C->next = nullptr;
   }
 }
 
 void deleteLastRestoran(ListRestoran &LC, adrRestoran &C)
 {
-  C = NULL;
-  if (LC.first == NULL)
+  C = nullptr;
+  if (LC.first == nullptr)
   {
     return;
   }
-  if (LC.first->next == NULL)
+  if (LC.first->next == nullptr)
   {
     C = LC.first;
-    LC.first = NULL;
+    LC.first = nullptr;
   }
   else
   {
     adrRestoran Q = LC.first;
-    while (Q->next->next != NULL)
+    while (Q->next->next != nullptr)
     {
       Q = Q->next;
     }
     C = Q->next;
-    Q->next = NULL;
+    Q->next = nullptr;
   }
 }
 
 void deleteAfterRestoran(ListRestoran &LC, adrRestoran Prec, adrRestoran &C)
 {
-  C = NULL;
-  if (Prec != NULL && Prec->next != NULL)
+  C = nullptr;
+  if (Prec != nullptr && Prec->next != nullptr)
   {
     C = Prec->next;
     Prec->next = C->next;
-    C->next = NULL;
+    C->next = nullptr;
   }
 }
 
 adrRestoran findRestoran(ListRestoran LC, string idRestoran)
 {
   adrRestoran C = LC.first;
-  while (C != NULL)
+  while (C != nullptr)
   {
     if (C->info.idRestoran == idRestoran)
     {
@@ -56,18 +56,18 @@ adrRestoran findRestoran(ListRestoran LC, string idRestoran)
     }
     C = C->next;
   }
-  return NULL;
+  return nullptr;
 }
 
 void showRestoran(ListRestoran LC)
 {
   adrRestoran C = LC.first;
-  if (C == NULL)
+  if (C == nullptr)
   {
     cout << "Data restoran kosong." << endl;
     return;
   }
-  while (C != NULL)
+  while (C != nullptr)
   {
     cout << "ID        : " << C->info.idRestoran << endl;
     cout << "Nama      : " << C->info.namaRestoran << endl;

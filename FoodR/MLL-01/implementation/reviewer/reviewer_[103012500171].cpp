@@ -1,8 +1,8 @@
 #include "../../reviewer.h"
 void createListReviewer(ListReviewer &LP)
 {
-  LP.first = NULL;
-  LP.last = NULL;
+  LP.first = nullptr;
+  LP.last = nullptr;
 }
 
 adrReviewer allocateReviewer(infotypeReviewer x)
@@ -10,14 +10,14 @@ adrReviewer allocateReviewer(infotypeReviewer x)
   adrReviewer P = new elmReviewer;
   P->info = x;
   createListKunjungan(P->relasi);
-  P->next = NULL;
-  P->prev = NULL;
+  P->next = nullptr;
+  P->prev = nullptr;
   return P;
 }
 
 void insertFirstReviewer(ListReviewer &LP, adrReviewer P)
 {
-  if (LP.first == NULL)
+  if (LP.first == nullptr)
   {
     LP.first = P;
     LP.last = P;
@@ -32,7 +32,7 @@ void insertFirstReviewer(ListReviewer &LP, adrReviewer P)
 
 void insertLastReviewer(ListReviewer &LP, adrReviewer P)
 {
-  if (LP.first == NULL)
+  if (LP.first == nullptr)
   {
     LP.first = P;
     LP.last = P;
@@ -47,13 +47,13 @@ void insertLastReviewer(ListReviewer &LP, adrReviewer P)
 
 void insertAfterReviewer(ListReviewer &LP, adrReviewer Prec, adrReviewer P)
 {
-  if (Prec == NULL)
+  if (Prec == nullptr)
   {
     return;
   }
   P->next = Prec->next;
   P->prev = Prec;
-  if (Prec->next != NULL)
+  if (Prec->next != nullptr)
   {
     Prec->next->prev = P;
   }

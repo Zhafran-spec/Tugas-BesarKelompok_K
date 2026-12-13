@@ -1,69 +1,67 @@
 #include "../ulasanBST.h"
-static void printUlasan(infotypeBST x)
-{
-  cout << "Reviewer   : " << x.idReviewer << endl;
-  cout << "Restoran   : " << x.idRestoran << endl;
-  cout << "Tanggal    : " << x.tanggalKunjungan << endl;
-  cout << "Menu       : " << x.namaMenu << endl;
-  cout << "Rasa       : " << x.ratingRasa << endl;
-  cout << "Harga      : " << x.ratingHarga << endl;
-  cout << "Pelayanan  : " << x.ratingPelayanan << endl;
-  cout << "Suasana    : " << x.ratingSuasana << endl;
-  cout << "Keseluruhan: " << x.ratingKeseluruhan << endl;
-  cout << "Biaya      : " << x.estimasiBiaya << endl;
-  cout << "Komentar   : " << x.komentar << endl;
-  cout << "Rekomendasi: " << (x.rekomendasi ? "Ya" : "Tidak") << endl;
-  cout << "Status     : " << x.statusUlasan << endl;
-  cout << "----------------------------" << endl;
-}
+#include <cmath>
 
 void deleteNode(adrNode &root, float keyRating)
 {
-  if (root == NULL)
+  if (root == nullptr)
   {
     return;
   }
-  if (keyRating < root->info.ratingKeseluruhan)
+  if (fabs(root->info.ratingKeseluruhan - keyRating) < 0.001f)
   {
-    deleteNode(root->left, keyRating);
-  }
-  else if (keyRating > root->info.ratingKeseluruhan)
-  {
-    deleteNode(root->right, keyRating);
-  }
-  else
-  {
-    if (root->left == NULL && root->right == NULL)
+    adrNode hapus = root;
+    if (root->left == nullptr)
     {
-      delete root;
-      root = NULL;
-    }
-    else if (root->left == NULL)
-    {
-      adrNode temp = root;
       root = root->right;
-      delete temp;
     }
-    else if (root->right == NULL)
+    else if (root->right == nullptr)
     {
-      adrNode temp = root;
       root = root->left;
-      delete temp;
     }
     else
     {
-      adrNode succ = findMin(root->right);
-      root->info = succ->info;
-      deleteNode(root->right, succ->info.ratingKeseluruhan);
+      // ganti dengan successor (node terkecil di subtree kanan)
+      adrNode parent = root;
+      adrNode succ = root->right;
+      while (succ->left != nullptr)
+      {
+        parent = succ;
+        succ = succ->left;
+      }
+      if (parent != root)
+      {
+        parent->left = succ->right;
+        succ->right = root->right;
+      }
+      succ->left = root->left;
+      root = succ;
     }
+    delete hapus;
   }
+  else if (keyRating < root->info.ratingKeseluruhan)
+  {
+    deleteNode(root->left, keyRating);
+  }
+  else
+  {
+    deleteNode(root->right, keyRating);
+  }
+}
+
+static void printUlasan(adrNode P)
+{
+  cout << "[" << P->info.ratingKeseluruhan << "] " << P->info.namaMenu
+       << " | " << P->info.idReviewer << " - " << P->info.idRestoran
+       << " | " << P->info.tanggalKunjungan
+       << " | Rp " << P->info.estimasiBiaya
+       << " | " << P->info.komentar << endl;
 }
 
 void printPreOrder(adrNode root)
 {
-  if (root != NULL)
+  if (root != nullptr)
   {
-    printUlasan(root->info);
+    printUlasan(root);
     printPreOrder(root->left);
     printPreOrder(root->right);
   }
@@ -71,20 +69,20 @@ void printPreOrder(adrNode root)
 
 void printInOrder(adrNode root)
 {
-  if (root != NULL)
+  if (root != nullptr)
   {
     printInOrder(root->left);
-    printUlasan(root->info);
+    printUlasan(root);
     printInOrder(root->right);
   }
 }
 
 void printPostOrder(adrNode root)
 {
-  if (root != NULL)
+  if (root != nullptr)
   {
     printPostOrder(root->left);
     printPostOrder(root->right);
-    printUlasan(root->info);
+    printUlasan(root);
   }
 }

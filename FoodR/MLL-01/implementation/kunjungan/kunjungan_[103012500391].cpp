@@ -2,51 +2,51 @@
 void deleteFirstKunjungan(ListKunjungan &LR, adrKunjungan &R)
 {
   R = NULL;
-  if (LR.first != NULL)
+  if (LR.first != nullptr)
   {
     R = LR.first;
     if (LR.first == LR.last)
     {
-      LR.first = NULL;
-      LR.last = NULL;
+      LR.first = nullptr;
+      LR.last = nullptr;
     }
     else
     {
       LR.first = R->next;
-      LR.first->prev = NULL;
-      R->next = NULL;
+      LR.first->prev = nullptr;
+      R->next = nullptr;
     }
   }
 }
 
 void deleteLastKunjungan(ListKunjungan &LR, adrKunjungan &R)
 {
-  R = NULL;
-  if (LR.last != NULL)
+  R = nullptr;
+  if (LR.last != nullptr)
   {
     R = LR.last;
     if (LR.first == LR.last)
     {
-      LR.first = NULL;
-      LR.last = NULL;
+      LR.first = nullptr;
+      LR.last = nullptr;
     }
     else
     {
       LR.last = R->prev;
-      LR.last->next = NULL;
-      R->prev = NULL;
+      LR.last->next = nullptr;
+      R->prev = nullptr;
     }
   }
 }
 
 void deleteAfterKunjungan(ListKunjungan &LR, adrKunjungan Prec, adrKunjungan &R)
 {
-  R = NULL;
-  if (Prec != NULL && Prec->next != NULL)
+  R = nullptr;
+  if (Prec != nullptr && Prec->next != nullptr)
   {
     R = Prec->next;
     Prec->next = R->next;
-    if (R->next != NULL)
+    if (R->next != nullptr)
     {
       R->next->prev = Prec;
     }
@@ -54,21 +54,21 @@ void deleteAfterKunjungan(ListKunjungan &LR, adrKunjungan Prec, adrKunjungan &R)
     {
       LR.last = Prec;
     }
-    R->next = NULL;
-    R->prev = NULL;
+    R->next = nullptr;
+    R->prev = nullptr;
   }
 }
 
 adrKunjungan findKunjungan(ListKunjungan LR, string idRestoran)
 {
   adrKunjungan R = LR.first;
-  while (R != NULL)
+  while (R != nullptr)
   {
-    if (R->valChild != NULL && R->valChild->info.idRestoran == idRestoran)
+    if (R->valChild != nullptr && R->valChild->info.idRestoran == idRestoran)
     {
       return R;
     }
     R = R->next;
   }
-  return NULL;
+  return nullptr;
 }

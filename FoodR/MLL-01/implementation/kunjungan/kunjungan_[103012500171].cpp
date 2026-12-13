@@ -1,8 +1,8 @@
 #include "../../kunjungan.h"
 void createListKunjungan(ListKunjungan &LR)
 {
-  LR.first = NULL;
-  LR.last = NULL;
+  LR.first = nullptr;
+  LR.last = nullptr;
 }
 
 adrKunjungan allocateKunjungan(infotypeKunjungan x, adrRestoran C)
@@ -10,14 +10,14 @@ adrKunjungan allocateKunjungan(infotypeKunjungan x, adrRestoran C)
   adrKunjungan R = new elmKunjungan;
   R->info = x;
   R->valChild = C;
-  R->next = NULL;
-  R->prev = NULL;
+  R->next = nullptr;
+  R->prev = nullptr;
   return R;
 }
 
 void insertFirstKunjungan(ListKunjungan &LR, adrKunjungan R)
 {
-  if (LR.first == NULL)
+  if (LR.first == nullptr)
   {
     LR.first = R;
     LR.last = R;
@@ -32,7 +32,7 @@ void insertFirstKunjungan(ListKunjungan &LR, adrKunjungan R)
 
 void insertLastKunjungan(ListKunjungan &LR, adrKunjungan R)
 {
-  if (LR.first == NULL)
+  if (LR.first == nullptr)
   {
     LR.first = R;
     LR.last = R;
@@ -47,13 +47,13 @@ void insertLastKunjungan(ListKunjungan &LR, adrKunjungan R)
 
 void insertAfterKunjungan(ListKunjungan &LR, adrKunjungan Prec, adrKunjungan R)
 {
-  if (Prec == NULL)
+  if (Prec == nullptr)
   {
     return;
   }
   R->next = Prec->next;
   R->prev = Prec;
-  if (Prec->next != NULL)
+  if (Prec->next != nullptr)
   {
     Prec->next->prev = R;
   }
